@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b55">
+  <title>Dompetku — Keuangan Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dompetku beranda">
+        <span class="brand-icon">◈</span>
+        <span><strong>Dompetku</strong><small>Personal Finance Tracker</small></span>
+      </a>
+      <span class="local-badge">Data tersimpan di perangkat</span>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Ringkasan keuangan">
+        <article class="summary-card"><span>Total pemasukan</span><strong id="totalIncome">Rp0</strong></article>
+        <article class="summary-card"><span>Total pengeluaran</span><strong id="totalExpense">Rp0</strong></article>
+        <article class="summary-card"><span>Saldo bersih</span><strong id="netBalance">Rp0</strong></article>
+        <article class="summary-card"><span>Sisa seluruh utang</span><strong id="totalDebt">Rp0</strong></article>
+      </section>
+
+      <section class="panel monthly-panel">
+        <div><span class="eyebrow">RENCANA PEMBAYARAN BULANAN</span><p class="muted">Total target cicilan dari semua utang aktif</p></div>
+        <strong id="monthlyTarget">Rp0</strong>
+      </section>
+
+      <nav class="tabs" aria-label="Navigasi aplikasi">
+        <button class="tab active" data-tab="dashboard">Ringkasan</button>
+        <button class="tab" data-tab="transactions">Transaksi</button>
+        <button class="tab" data-tab="debts">Utang & Kredit</button>
+        <button class="tab" data-tab="plan">Rencana Bayar</button>
+      </nav>
+
+      <section id="dashboard" class="view active">
+        <div class="section-heading"><div><h1>Ringkasan keuangan</h1><p class="muted">Pantau kondisi keuanganmu.</p></div></div>
+        <div class="mini-grid">
+          <article class="mini-card"><span>Jumlah transaksi</span><strong id="transactionCount">0</strong></article>
+          <article class="mini-card"><span>Utang terdaftar</span><strong id="debtCount">0</strong></article>
+        </div>
+        <div class="section-heading"><h2>Transaksi terbaru</h2><button class="text-button" data-go="transactions">Lihat semua →</button></div>
+        <div id="recentTransactions" class="list-card empty-state">Belum ada transaksi. Tambahkan pemasukan atau pengeluaran pertamamu.</div>
+      </section>
+
+      <section id="transactions" class="view">
+        <div class="section-heading"><div><h1>Catatan transaksi</h1><p class="muted">Catat uang masuk dan keluar setiap hari.</p></div></div>
+        <form id="transactionForm" class="form-card">
+          <div class="segmented">
+            <label><input type="radio" name="kind" value="Pengeluaran" checked><span>Pengeluaran</span></label>
+            <label><input type="radio" name="kind" value="Pemasukan"><span>Pemasukan</span></label>
+          </div>
+          <div class="form-grid">
+            <label class="field span-2">Nama transaksi<input id="txDescription" required maxlength="80" placeholder="Contoh: Belanja mingguan"></label>
+            <label class="field">Nominal (Rp)<input id="txAmount" required type="number" min="1" step="1" placeholder="50000"></label>
+            <label class="field">Tanggal<input id="txDate" required type="date"></label>
+            <label class="field span-2">Kategori<select id="txCategory"></select></label>
+          </div>
+          <button class="primary-button" type="submit">＋ Simpan transaksi</button>
+        </form>
+        <div class="section-heading"><h2>Riwayat transaksi</h2><select id="transactionFilter" class="compact-select" aria-label="Filter transaksi"><option value="Semua">Semua</option><option value="Pemasukan">Pemasukan</option><option value="Pengeluaran">Pengeluaran</option></select></div>
+        <div id="transactionList" class="list-card empty-state">Belum ada riwayat transaksi.</div>
+      </section>
+
+      <section id="debts" class="view">
+        <div class="section-heading"><div><h1>Utang & kredit</h1><p class="muted">Daftarkan pinjaman, kartu kredit, atau cicilan.</p></div></div>
+        <form id="debtForm" class="form-card">
+          <div class="form-grid">
+            <label class="field span-2">Nama pinjaman / kreditur<input id="debtName" required maxlength="80" placeholder="Contoh: Kartu Kredit BCA"></label>
+            <label class="field span-2">Jenis utang<select id="debtType"><option>Kartu kredit</option><option>Paylater</option><option>Pinjaman pribadi</option><option>Kredit kendaraan</option><option>Kredit barang</option><option>Pinjaman bank</option><option>Lainnya</option></select></label>
+            <label class="field">Total utang awal (Rp)<input id="debtTotal" required type="number" min="1" step="1" placeholder="5000000"></label>
+            <label class="field">Sudah dibayar (Rp)<input id="debtPaid" type="number" min="0" step="1" value="0"></label>
+            <label class="field">Target bayar / bulan (Rp)<input id="debtMonthly" required type="number" min="1" step="1" placeholder="500000"></label>
+            <label class="field">Jatuh tempo berikutnya<input id="debtDue" required type="date"></label>
+          </div>
+          <button class="primary-button" type="submit">＋ Simpan utang</button>
+        </form>
+        <div class="section-heading"><h2>Daftar utang</h2></div>
+        <div id="debtList" class="stack-list empty-state">Belum ada utang yang dicatat.</div>
+      </section>
+
+      <section id="plan" class="view">
+        <div class="section-heading"><div><h1>Rencana pembayaran</h1><p class="muted">Urutkan kewajiban berdasarkan tanggal jatuh tempo.</p></div></div>
+        <div class="plan-total"><span>Total target pembayaran per bulan</span><strong id="planMonthlyTotal">Rp0</strong></div>
+        <div id="planList" class="stack-list empty-state">Tambahkan utang terlebih dahulu untuk membuat rencana pembayaran.</div>
+        <p class="help-note">Tips: pastikan kebutuhan pokok dan dana darurat tetap diperhitungkan sebelum menentukan target pembayaran utang.</p>
+      </section>
+    </main>
+
+    <footer><span>Dompetku © <span id="year"></span></span><button id="exportButton" class="text-button">Ekspor data JSON</button><button id="resetButton" class="text-button danger-text">Hapus semua data</button></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
