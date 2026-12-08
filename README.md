@@ -1,4 +1,4 @@
-# Dompetku — Personal Finance Tracker
+# Catet Duwit — Personal Finance Tracker
 
 Aplikasi pencatatan keuangan pribadi sederhana berbasis HTML, CSS, dan JavaScript. Bisa dijalankan langsung di browser dan dipublikasikan gratis melalui GitHub Pages.
 
@@ -22,7 +22,7 @@ Tidak memerlukan instalasi, server, atau API key.
 
 ## Publikasikan dengan GitHub Pages
 
-1. Buat repository baru di GitHub, misalnya `dompetku`.
+1. Buat repository baru di GitHub, misalnya `catet-duwit`.
 2. Upload `index.html`, `style.css`, `app.js`, dan `README.md` ke root repository.
 3. Buka **Settings → Pages**.
 4. Pada bagian **Build and deployment**, pilih **Deploy from a branch**.
@@ -39,7 +39,7 @@ Tidak memerlukan instalasi, server, atau API key.
 ## Struktur proyek
 
 ```text
-dompetku/
+catetduwit/
 ├── index.html
 ├── style.css
 ├── app.js
